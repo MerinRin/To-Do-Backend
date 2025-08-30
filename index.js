@@ -2,7 +2,7 @@
 const jsonServer = require("json-server");
 
 // 2. create server
-const studentServer = jsonServer.create(); //Returns an Express server.
+const todoServer = jsonServer.create(); //Returns an Express server.
 
 // console.log(studentServer);
 
@@ -14,13 +14,13 @@ const middleware = jsonServer.defaults();
 const router = jsonServer.router("db.json");
 
 // 6. use middleware
-studentServer.use(middleware);
-studentServer.use(router);
+todoServer.use(middleware);
+todoServer.use(router);
 
 // 3. set port number for the server
 const PORT = 4000 || process.env.PORT;
 
 //4 listen to the request from the frontend to resolve the request.
-studentServer.listen(PORT, () => {
+todoServer.listen(PORT, () => {
   console.log(`Server Running Successfully at port number ${PORT}`);
 });
